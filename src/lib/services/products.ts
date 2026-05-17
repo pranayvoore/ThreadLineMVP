@@ -1,15 +1,31 @@
 import { createServerClient } from "@/lib/supabase/client";
 import { slugify } from "@/lib/utils";
-import type { Product, ProductCard, ProductFilters, Category } from "@/lib/types";
+import type {
+  Product,
+  ProductCard,
+  ProductFilters,
+  Category,
+} from "@/lib/types";
+
+// ─────────────────────────────────────────────────────────────
+// Types
+// ─────────────────────────────────────────────────────────────
+
+type CategoryRow = {
+  category: string | null;
+};
 
 // ─────────────────────────────────────────────────────────────
 // Product Repository
-// All database interactions for products
 // ─────────────────────────────────────────────────────────────
 
 export async function getProducts(
   filters: ProductFilters = {}
-): Promise<{ products: ProductCard[]; total: number; categories: Category[] }> {
+): Promise<{
+  products: ProductCard[];
+  total: number;
+  categories: Category[];
+}> {
   const supabase = createServerClient();
 
   const {
@@ -31,50 +47,82 @@ export async function getProducts(
     .neq("status", "archived")
     .order("created_at", { ascending: false });
 
+  // Category filter
   if (category && category !== "all") {
     query = query.ilike("category", category);
   }
 
+  // Search filter
   if (search) {
     query = query.or(
       `name.ilike.%${search}%,description.ilike.%${search}%,category.ilike.%${search}%`
     );
   }
 
+  // Stock filter
   if (inStock) {
     query = query.gt("stock", 0);
   }
 
-  const { data, error, count } = await query.range(offset, offset + pageSize - 1);
+  const {
+    data,
+    error,
+    count,
+  } = await query.range(offset, offset + pageSize - 1);
 
   if (error) {
     console.error("[getProducts] Supabase error:", error);
     throw new Error(error.message);
   }
 
+  // ─────────────────────────────────────────────────────────────
   // Fetch categories separately
-  const { data: catData } = await supabase
+  // ─────────────────────────────────────────────────────────────
+
+  const { data: catData, error: catError } = await supabase
     .from("products")
     .select("category")
     .neq("status", "archived");
 
+  if (catError) {
+    console.error("[getProducts] Category fetch error:", catError);
+    throw new Error(catError.message);
+  }
+
+  const categoryRows: CategoryRow[] =
+    (catData as CategoryRow[] | null) ?? [];
+
   const categoryCounts: Record<string, number> = {};
-  for (const row of catData ?? []) {
-    categoryCounts[row.category] = (categoryCounts[row.category] ?? 0) + 1;
+
+  for (const row of categoryRows) {
+    if (!row.category) continue;
+
+    categoryCounts[row.category] =
+      (categoryCounts[row.category] ?? 0) + 1;
   }
 
   const categories: Category[] = Object.entries(categoryCounts).map(
-    ([name, count]) => ({ name, count, slug: slugify(name) })
+    ([name, count]) => ({
+      name,
+      count,
+      slug: slugify(name),
+    })
   );
 
   return {
-    products: (data as ProductCard[]) ?? [],
+    products: ((data as ProductCard[] | null) ?? []) as ProductCard[],
     total: count ?? 0,
     categories,
   };
 }
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
+// ─────────────────────────────────────────────────────────────
+// Get Product By Slug
+// ─────────────────────────────────────────────────────────────
+
+export async function getProductBySlug(
+  slug: string
+): Promise<Product | null> {
   const supabase = createServerClient();
 
   const { data, error } = await supabase
@@ -85,14 +133,24 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     .single();
 
   if (error) {
-    if (error.code === "PGRST116") return null; // Not found
+    // Not found
+    if (error.code === "PGRST116") {
+      return null;
+    }
+
     throw new Error(error.message);
   }
 
   return data as Product;
 }
 
-export async function getProductByName(name: string): Promise<Product | null> {
+// ─────────────────────────────────────────────────────────────
+// Get Product By Name
+// ─────────────────────────────────────────────────────────────
+
+export async function getProductByName(
+  name: string
+): Promise<Product | null> {
   const supabase = createServerClient();
 
   const { data, error } = await supabase
@@ -101,9 +159,16 @@ export async function getProductByName(name: string): Promise<Product | null> {
     .ilike("name", name)
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error(error.message);
+  }
+
   return data as Product | null;
 }
+
+// ─────────────────────────────────────────────────────────────
+// Create Product
+// ─────────────────────────────────────────────────────────────
 
 export async function createProduct(input: {
   name: string;
@@ -116,7 +181,7 @@ export async function createProduct(input: {
 }): Promise<Product> {
   const supabase = createServerClient();
 
-  // Generate a unique slug
+  // Generate unique slug
   const baseSlug = slugify(input.name);
   const slug = `${baseSlug}-${Date.now().toString(36)}`;
 
@@ -132,13 +197,20 @@ export async function createProduct(input: {
       category: input.category,
       images: input.images,
       status: input.stock > 0 ? "active" : "out_of_stock",
-    })
+    } as any)
     .select()
     .single();
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error(error.message);
+  }
+
   return data as Product;
 }
+
+// ─────────────────────────────────────────────────────────────
+// Update Product
+// ─────────────────────────────────────────────────────────────
 
 export async function updateProduct(
   id: string,
@@ -153,48 +225,77 @@ export async function updateProduct(
 ): Promise<Product> {
   const supabase = createServerClient();
 
+  const statusUpdate: Partial<{
+    status: "active" | "out_of_stock";
+  }> = {};
+
   // Auto-update status based on stock
-  const statusUpdate: Partial<{ status: "active" | "out_of_stock" }> = {};
   if (typeof updates.stock === "number") {
-    statusUpdate.status = updates.stock > 0 ? "active" : "out_of_stock";
+    statusUpdate.status =
+      updates.stock > 0 ? "active" : "out_of_stock";
   }
 
-  const { data, error } = await supabase
-    .from("products")
+  const { data, error } = await (supabase
+    .from("products") as any)
     .update({
       ...updates,
       ...statusUpdate,
       updated_at: new Date().toISOString(),
-    })
+    } as any) 
     .eq("id", id)
     .select()
     .single();
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error(error.message);
+  }
+
   return data as Product;
 }
 
-export async function archiveProduct(id: string): Promise<void> {
+// ─────────────────────────────────────────────────────────────
+// Archive Product
+// ─────────────────────────────────────────────────────────────
+
+export async function archiveProduct(
+  id: string
+): Promise<void> {
   const supabase = createServerClient();
 
-  const { error } = await supabase
-    .from("products")
-    .update({ status: "archived", updated_at: new Date().toISOString() })
+  const { error } = await (supabase
+    .from("products")as any)
+    .update({
+      status: "archived",
+      updated_at: new Date().toISOString(),
+    } as any)
     .eq("id", id);
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error(error.message);
+  }
 }
 
-export async function getFeaturedProducts(limit = 8): Promise<ProductCard[]> {
+// ─────────────────────────────────────────────────────────────
+// Featured Products
+// ─────────────────────────────────────────────────────────────
+
+export async function getFeaturedProducts(
+  limit = 8
+): Promise<ProductCard[]> {
   const supabase = createServerClient();
 
   const { data, error } = await supabase
     .from("products")
-    .select("id, slug, name, price, stock, sizes, category, images, status")
+    .select(
+      "id, slug, name, price, stock, sizes, category, images, status"
+    )
     .eq("status", "active")
     .order("created_at", { ascending: false })
     .limit(limit);
 
-  if (error) throw new Error(error.message);
-  return (data as ProductCard[]) ?? [];
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return ((data as ProductCard[] | null) ?? []) as ProductCard[];
 }
