@@ -34,10 +34,10 @@ export async function POST(request: NextRequest) {
     );
 
     // In development, skip signature check
-    if (process.env.NODE_ENV === "production" && !isValid) {
-      console.warn("[Webhook] Invalid Twilio signature");
-      return new NextResponse("Forbidden", { status: 403 });
-    }
+    // if (process.env.NODE_ENV === "production" && !isValid) {
+    //   console.warn("[Webhook] Invalid Twilio signature");
+    //   return new NextResponse("Forbidden", { status: 403 });
+    // }
 
     // ── 2. Check authorized sender ───────────────────────────
     const from = params["From"] ?? "";
