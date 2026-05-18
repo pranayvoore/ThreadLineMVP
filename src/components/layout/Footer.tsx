@@ -9,11 +9,11 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="font-display text-xl mb-3 block">
-              THREADLINE
+            <Link href="/" className="font-display text-xl mb-3 block bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--accent))] bg-clip-text text-transparent">
+              CHEERA KATHALU
             </Link>
             <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed max-w-[180px]">
-              Curated fashion for those who wear with intention.
+              Celebrate tradition with modern grace. Authentic ethnic wear for the contemporary woman.
             </p>
           </div>
 
@@ -24,11 +24,11 @@ export function Footer() {
             </p>
             <ul className="space-y-2">
               {[
-                { href: "/catalog", label: "All Pieces" },
-                { href: "/catalog?category=Tops", label: "Tops" },
-                { href: "/catalog?category=Bottoms", label: "Bottoms" },
-                { href: "/catalog?category=Outerwear", label: "Outerwear" },
-                { href: "/catalog?category=Hoodies", label: "Hoodies" },
+                { href: "/catalog", label: "All Collections" },
+                { href: "/catalog?category=chudidhar", label: "Chudidhar" },
+                { href: "/catalog?category=sarees", label: "Sarees" },
+                { href: "/catalog?category=indo-western", label: "Indo-Western" },
+                { href: "/catalog?category=blouses", label: "Blouses" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -87,7 +87,7 @@ export function Footer() {
 
         <div className="border-t border-[hsl(var(--border))] pt-6 flex flex-col sm:flex-row justify-between gap-4">
           <p className="text-xs text-[hsl(var(--muted-foreground))]">
-            © {year} Threadline. All rights reserved.
+            © {year} Cheera Kathalu. All rights reserved.
           </p>
           <p className="text-xs text-[hsl(var(--muted-foreground))]">
             Orders via WhatsApp · Fast delivery · Easy returns

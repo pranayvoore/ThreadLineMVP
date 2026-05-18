@@ -6,8 +6,8 @@ import { CatalogFilters } from "@/components/catalog/CatalogFilters";
 import { ProductGridSkeleton } from "@/components/catalog/ProductGridSkeleton";
 
 export const metadata: Metadata = {
-  title: "Catalog",
-  description: "Browse our complete clothing catalog. Filter by category, search for specific pieces.",
+  title: "Shop Our Collection",
+  description: "Browse our collection of authentic chudidhar dresses, sarees, and Indo-western wear. Find your perfect piece with easy filtering and search.",
 };
 
 export const revalidate = 300;

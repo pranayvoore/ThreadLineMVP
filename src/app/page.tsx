@@ -5,7 +5,7 @@ import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "THREADLINE — Premium Fashion Catalog",
+  title: "CHEERA KATHALU — Authentic Indian Ethnic Wear",
 };
 
 // Revalidate every 5 minutes
@@ -17,68 +17,75 @@ export default async function HomePage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[hsl(20,8%,10%)] text-white min-h-[70vh] flex items-end">
-        {/* Background texture */}
+      <section className="relative overflow-hidden text-white min-h-[75vh] flex items-end">
+        {/* Background with vibrant gradient */}
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(135deg, hsl(345,72%,35%) 0%, hsl(345,72%,28%) 40%, hsl(155,35%,35%) 100%)"
+          }}
+        />
+        
+        {/* Decorative pattern overlay */}
+        <div
+          className="absolute inset-0 opacity-15"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse at 20% 50%, hsl(28,60%,40%) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, hsl(200,30%,30%) 0%, transparent 50%)",
+              "radial-gradient(circle at 20% 50%, hsl(35,50%,70%) 0%, transparent 50%), radial-gradient(circle at 80% 80%, hsl(155,35%,60%) 0%, transparent 50%)",
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-24 md:pb-24 md:pt-32">
-          <div className="max-w-2xl">
-            <p className="text-xs tracking-[0.3em] uppercase text-white/50 mb-6 font-body animate-fade-in">
-              New Collection
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-24 md:pb-24 md:pt-40">
+          <div className="max-w-3xl">
+            <p className="text-xs tracking-[0.3em] uppercase text-white/70 mb-6 font-body animate-fade-in">
+              Welcome to Cheera Kathalu
             </p>
             <h1
               className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.95] mb-8"
               style={{ animationDelay: "0.1s" }}
             >
-              Dress with
+              Threads of
               <br />
-              <em className="italic text-amber-400/90">intention.</em>
+              <em className="italic text-[hsl(var(--secondary))]/95">Grace & Tradition</em>
             </h1>
-            <p className="text-white/60 text-lg max-w-md mb-10 font-light">
-              Curated pieces that speak quietly and last forever. Browse our
-              catalog and reach us directly on WhatsApp.
+            <p className="text-white/75 text-lg max-w-2xl mb-10 font-light leading-relaxed">
+              Celebrate the timeless elegance of Indian ethnic wear. From exquisite chudidhar dresses to flowing sarees and contemporary Indo-western fusion—each piece tells a story of craftsmanship, heritage, and modern femininity. Dress with pride, wear with grace.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/catalog"
-                className="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 text-sm tracking-wide font-medium hover:bg-amber-50 transition-colors"
+                className="inline-flex items-center gap-2 bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))] px-8 py-3.5 text-sm tracking-wide font-medium hover:bg-[hsl(35,50%,55%)] transition-colors shadow-lg"
               >
-                Shop Now
+                Explore Collection
                 <ArrowRight size={16} />
               </Link>
               <Link
-                href="/catalog?category=new"
-                className="inline-flex items-center gap-2 border border-white/30 px-8 py-3.5 text-sm tracking-wide hover:border-white/70 transition-colors"
+                href="/catalog?category=chudidhar"
+                className="inline-flex items-center gap-2 border border-white/40 px-8 py-3.5 text-sm tracking-wide hover:bg-white/10 transition-colors backdrop-blur-sm"
               >
-                New Arrivals
+                Featured: Chudidhar
               </Link>
             </div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 right-8 hidden md:flex flex-col items-center gap-2 text-white/30">
+        <div className="absolute bottom-8 right-8 hidden md:flex flex-col items-center gap-2 text-white/40">
           <span className="text-[10px] tracking-[0.2em] uppercase rotate-90 origin-center">scroll</span>
           <div className="w-px h-12 bg-white/20 mt-2" />
         </div>
       </section>
 
       {/* ── Category Strip ────────────────────────────────────── */}
-      <section className="border-b border-[hsl(var(--border))]">
+      <section className="border-b border-[hsl(var(--border))] bg-gradient-to-r from-white/50 to-white/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex overflow-x-auto gap-0 scrollbar-hide">
-            {["All Pieces", "Tops", "Bottoms", "Outerwear", "Hoodies", "Accessories"].map(
+            {["All Collections", "Chudidhar", "Sarees", "Indo-Western", "Blouses", "Accessories"].map(
               (cat) => (
                 <Link
                   key={cat}
-                  href={cat === "All Pieces" ? "/catalog" : `/catalog?category=${cat}`}
-                  className="flex-shrink-0 px-6 py-4 text-xs tracking-[0.2em] uppercase text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] border-b-2 border-transparent hover:border-[hsl(var(--foreground))] transition-all whitespace-nowrap"
+                  href={cat === "All Collections" ? "/catalog" : `/catalog?category=${cat.toLowerCase()}`}
+                  className="flex-shrink-0 px-6 py-4 text-xs tracking-[0.2em] uppercase text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] border-b-2 border-transparent hover:border-[hsl(var(--primary))] transition-all whitespace-nowrap font-medium"
                 >
                   {cat}
                 </Link>
@@ -92,16 +99,16 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="flex items-end justify-between mb-10">
           <div>
-            <p className="text-xs tracking-[0.3em] uppercase text-[hsl(var(--muted-foreground))] mb-2">
-              Featured
+            <p className="text-xs tracking-[0.3em] uppercase text-[hsl(var(--primary))] mb-2 font-medium">
+              New Collection
             </p>
-            <h2 className="font-display text-4xl md:text-5xl">Latest Arrivals</h2>
+            <h2 className="font-display text-4xl md:text-5xl">Timeless Pieces</h2>
           </div>
           <Link
             href="/catalog"
-            className="hidden md:inline-flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"
+            className="hidden md:inline-flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] transition-colors font-medium"
           >
-            View all <ArrowRight size={14} />
+            Explore All <ArrowRight size={14} />
           </Link>
         </div>
 
@@ -124,19 +131,52 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Brand Statement ───────────────────────────────────── */}
-      <section className="bg-[hsl(var(--secondary))] py-20 md:py-28">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <p className="text-xs tracking-[0.3em] uppercase text-[hsl(var(--muted-foreground))] mb-6">
-            Our Philosophy
-          </p>
-          <h2 className="font-display text-4xl md:text-6xl text-balance leading-tight mb-8">
-            Fashion that earns its place in your wardrobe.
-          </h2>
-          <p className="text-[hsl(var(--muted-foreground))] text-base leading-relaxed max-w-xl mx-auto">
-            Every piece in our catalog is chosen for longevity, quality, and
-            versatility. We believe clothing should be bought less and worn more.
-          </p>
+      {/* ── Brand Story ───────────────────────────────────────── */}
+      <section className="bg-gradient-to-br from-[hsl(var(--primary))]/5 to-[hsl(var(--accent))]/5 py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="mb-16">
+            <p className="text-xs tracking-[0.3em] uppercase text-[hsl(var(--primary))] mb-4 font-medium">
+              Our Story
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl text-balance leading-tight mb-8">
+              Celebrating the Art of Indian Textiles
+            </h2>
+            <p className="text-[hsl(var(--muted-foreground))] text-lg leading-relaxed max-w-3xl">
+              Cheera Kathalu means "threads of grace"—a celebration of the timeless elegance and rich heritage of Indian ethnic wear. We believe that every woman deserves to feel beautiful, confident, and connected to her cultural roots. Our curated collection brings together the best of tradition and modernity: intricate chudidhar designs, authentic sarees, and contemporary Indo-western fusion pieces that honor craftsmanship while embracing modern femininity.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-6 bg-white rounded-lg border border-[hsl(var(--secondary))]/20">
+              <div className="w-12 h-12 rounded-full bg-[hsl(var(--primary))]/10 flex items-center justify-center mb-4">
+                <span className="text-2xl">✨</span>
+              </div>
+              <h3 className="font-display text-xl mb-3">Heritage Crafted</h3>
+              <p className="text-sm text-[hsl(var(--muted-foreground))]">
+                Each piece celebrates traditional craftsmanship and artisanal techniques passed down through generations.
+              </p>
+            </div>
+
+            <div className="p-6 bg-white rounded-lg border border-[hsl(var(--secondary))]/20">
+              <div className="w-12 h-12 rounded-full bg-[hsl(var(--accent))]/10 flex items-center justify-center mb-4">
+                <span className="text-2xl">🌿</span>
+              </div>
+              <h3 className="font-display text-xl mb-3">Sustainably Made</h3>
+              <p className="text-sm text-[hsl(var(--muted-foreground))]">
+                We prioritize eco-conscious practices and support artisans who maintain sustainable production standards.
+              </p>
+            </div>
+
+            <div className="p-6 bg-white rounded-lg border border-[hsl(var(--secondary))]/20">
+              <div className="w-12 h-12 rounded-full bg-[hsl(var(--primary))]/10 flex items-center justify-center mb-4">
+                <span className="text-2xl">💎</span>
+              </div>
+              <h3 className="font-display text-xl mb-3">Quality First</h3>
+              <p className="text-sm text-[hsl(var(--muted-foreground))]">
+                We curate only the finest fabrics and designs that stand the test of time and wear.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

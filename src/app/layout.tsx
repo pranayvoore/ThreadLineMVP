@@ -2,25 +2,26 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AnimatedSaree } from "@/components/layout/AnimatedSaree";
 
 export const metadata: Metadata = {
   title: {
-    default: "THREADLINE — Premium Fashion Catalog",
-    template: "%s | THREADLINE",
+    default: "CHEERA KATHALU — Authentic Indian Ethnic Wear",
+    template: "%s | CHEERA KATHALU",
   },
   description:
-    "Discover curated fashion. Minimal, modern, and made for you. Browse our catalog and inquire directly via WhatsApp.",
-  keywords: ["fashion", "clothing", "catalog", "online store", "minimal fashion"],
+    "Celebrate tradition with modern grace. Discover exquisite chudidhar dresses, sarees, and Indo-western collections crafted for the contemporary Indian woman. Shop authentic ethnic wear with a vibrant story.",
+  keywords: ["chudidhar", "sarees", "ethnic wear", "indo-western", "women dresses", "traditional clothing", "Indian fashion"],
   openGraph: {
     type: "website",
-    siteName: "THREADLINE",
-    title: "THREADLINE — Premium Fashion Catalog",
-    description: "Curated fashion. Minimal, modern, made for you.",
+    siteName: "CHEERA KATHALU",
+    title: "CHEERA KATHALU — Authentic Indian Ethnic Wear",
+    description: "Celebrate tradition with modern grace. Authentic ethnic wear for the contemporary woman.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "THREADLINE",
-    description: "Curated fashion. Minimal, modern, made for you.",
+    title: "CHEERA KATHALU",
+    description: "Celebrate tradition with modern grace. Authentic ethnic wear collection.",
   },
   robots: {
     index: true,
@@ -46,6 +47,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body>
+        <AnimatedSaree />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />

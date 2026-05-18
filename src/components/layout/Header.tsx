@@ -63,9 +63,10 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { href: "/catalog", label: "Catalog" },
-    { href: "/catalog?category=new", label: "New In" },
-    { href: "/catalog?category=sale", label: "Sale" },
+    { href: "/catalog", label: "Shop" },
+    { href: "/catalog?category=chudidhar", label: "Chudidhar" },
+    { href: "/catalog?category=sarees", label: "Sarees" },
+    { href: "/catalog?category=indo-western", label: "Indo-Western" },
   ];
 
   return (
@@ -75,9 +76,9 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-display text-2xl tracking-tight hover:opacity-70 transition-opacity"
+            className="font-display text-2xl tracking-tight hover:opacity-70 transition-opacity bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--accent))] bg-clip-text text-transparent"
           >
-            THREADLINE
+            CHEERA KATHALU
           </Link>
 
           {/* Desktop Nav */}

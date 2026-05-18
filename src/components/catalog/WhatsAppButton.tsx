@@ -16,7 +16,7 @@ export function WhatsAppButton({
   variant = "inquiry",
 }: WhatsAppButtonProps) {
   const phoneNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY_NUMBER ?? "+919999999999";
+    process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY_NUMBER ?? "+917799404466";
 
   const message =
     variant === "notify"

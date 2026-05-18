@@ -8,31 +8,31 @@
    Design Tokens
 ───────────────────────────────────────────────────────────── */
 :root {
-  /* Palette — warm ivory & charcoal */
-  --background: 36 15% 97%;
-  --foreground: 20 10% 12%;
+  /* Palette — Cheera Kathalu: Deep Maroon, Rich Gold, Emerald Green */
+  --background: 36 50% 98%;
+  --foreground: 20 10% 15%;
 
-  --card: 36 15% 97%;
-  --card-foreground: 20 10% 12%;
+  --card: 36 50% 98%;
+  --card-foreground: 20 10% 15%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 20 10% 12%;
+  --popover-foreground: 20 10% 15%;
 
-  --primary: 20 10% 12%;
-  --primary-foreground: 36 15% 97%;
+  --primary: 345 72% 35%;  /* Deep Maroon - Heritage, Luxury */
+  --primary-foreground: 36 50% 98%;
 
-  --secondary: 30 10% 92%;
-  --secondary-foreground: 20 10% 20%;
+  --secondary: 35 50% 60%;  /* Rich Gold - Richness, Warmth */
+  --secondary-foreground: 20 10% 15%;
 
-  --muted: 30 8% 90%;
+  --muted: 30 8% 88%;
   --muted-foreground: 20 8% 50%;
 
-  --accent: 28 60% 55%;  /* warm amber */
+  --accent: 155 35% 35%;  /* Emerald Green - Fresh, Modern */
   --accent-foreground: 0 0% 100%;
 
   --border: 30 10% 86%;
   --input: 30 10% 86%;
-  --ring: 20 10% 12%;
+  --ring: 345 72% 35%;
 
   --radius: 0.25rem;
 
@@ -67,6 +67,8 @@ body {
   font-size: 15px;
   line-height: 1.6;
   min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -117,6 +119,80 @@ h1, h2, h3, h4, h5, h6 {
     );
     background-size: 200% 100%;
     animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* Animated Saree */
+  .animated-saree {
+    position: fixed;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 0;
+  }
+
+  .saree-path {
+    filter: drop-shadow(0 0 20px hsl(var(--primary) / 0.3));
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Keyframe Animations
+───────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes sareeDrift {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(30px) translateY(-20px);
+  }
+  50% {
+    transform: translateX(0) translateY(-40px);
+  }
+  75% {
+    transform: translateX(-30px) translateY(-20px);
+  }
+}
+
+@keyframes sareeWave {
+  0%, 100% {
+    d: path('M 0 0 Q 50 -20 100 0 L 100 200 Q 50 220 0 200 Z');
+  }
+  25% {
+    d: path('M 0 0 Q 40 -40 100 -20 L 100 200 Q 60 240 0 200 Z');
+  }
+  50% {
+    d: path('M 0 0 Q 60 -10 100 0 L 100 200 Q 40 210 0 200 Z');
+  }
+  75% {
+    d: path('M 0 0 Q 30 -50 100 -30 L 100 200 Q 70 230 0 200 Z');
+  }
+}
+
+@keyframes sareeFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-15deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-30px) rotate(-10deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes sareePulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px hsl(var(--primary) / 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px hsl(var(--primary) / 0.5)) drop-shadow(0 0 20px hsl(var(--accent) / 0.3));
   }
 }
 
